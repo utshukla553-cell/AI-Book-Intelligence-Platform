@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Book Intelligence</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .ai-box { background: #e8f0fe; border-left: 6px solid #1a73e8; padding: 20px; border-radius: 10px; margin: 20px 0; color: #1558d6; line-height: 1.6; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 30px; }
+        input { flex: 1; padding: 15px; border-radius: 30px; border: 1px solid #ddd; outline: none; font-size: 16px; }
+        button { padding: 15px 30px; border-radius: 30px; border: none; background: #1a73e8; color: white; font-weight: bold; cursor: pointer; }
+        .book-item { padding: 15px; border-bottom: 1px solid #eee; }
+        .book-link { font-size: 18px; color: #1a0dab; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: #1a73e8;">🤖 RAG Book AI</h1>
+        
+        <form method="GET" class="search-box">
+            <input type="text" name="q" placeholder="Ask Gemini about your books..." value="{{ query|default:'' }}">
+            <button type="submit">Ask AI</button>
+        </form>
+
+        {% if ai_response %}
+            <div class="ai-box">
+                <strong>✨ Gemini's Insight:</strong><br>
+                {{ ai_response }}
+            </div>
+        {% endif %}
+
+        <div class="results">
+            {% for book in results %}
+                <div class="book-item">
+                    <a href="{{ book.book_url }}" target="_blank" class="book-link">📖 {{ book.title }}</a>
+                    <p style="color: #555; font-size: 14px;">{{ book.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
